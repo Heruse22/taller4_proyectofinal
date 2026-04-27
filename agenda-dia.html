@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaludDigital — Agenda del Día</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <main class="screen" role="main">
+
+    <header class="topbar topbar--doctor">
+      <a href="dashboard-medico.html" class="topbar__back" aria-label="Volver">←</a>
+      <span class="topbar__title">Agenda del día</span>
+      <span class="topbar__role">🩺 Médico</span>
+    </header>
+
+    <div class="screen__body">
+
+      <p class="agenda-fecha">Martes, 28 de Abril 2026</p>
+      <p class="agenda-sub">8 pacientes programados</p>
+
+      <ul class="agenda-lista" aria-label="Pacientes del día">
+        <!-- Renderizado con JS -->
+      </ul>
+
+    </div>
+  </main>
+
+  <style>
+    .screen__body  { padding: 0 var(--space-2) var(--space-3); }
+    .agenda-fecha  { font-weight: 700; color: var(--color-navy); margin: var(--space-2) 0 4px; }
+    .agenda-sub    { font-size: var(--font-size-sm); color: var(--color-gray-3); margin-bottom: var(--space-2); }
+
+    .agenda-lista  { list-style: none; }
+
+    .agenda-item {
+      display: flex; gap: 14px; align-items: center;
+      background: var(--color-white); border-radius: var(--radius-lg);
+      padding: var(--space-2); box-shadow: var(--shadow-card); margin-bottom: 12px;
+      cursor: pointer; text-decoration: none; transition: box-shadow 0.15s;
+    }
+    .agenda-item:hover { box-shadow: 0 4px 14px rgba(27,43,94,0.12); }
+
+    .agenda-item__hora   { font-weight: 800; font-size: var(--font-size-md); color: var(--color-navy); min-width: 50px; }
+    .agenda-item__nombre { font-weight: 700; font-size: var(--font-size-base); color: var(--color-navy); }
+    .agenda-item__motivo { font-size: var(--font-size-sm); color: var(--color-gray-3); margin-top: 2px; }
+    .agenda-item__info   { flex: 1; }
+  </style>
+
+  <script>
+    const pacientes = [
+      { hora: '08:00', nombre: 'Carlos Pérez',   motivo: 'Control HTA',       estado: 'Completada', badge: 'badge--success' },
+      { hora: '09:30', nombre: 'María García',   motivo: 'Dolor en el pecho', estado: 'En consulta', badge: 'badge--teal'    },
+      { hora: '11:00', nombre: 'Jorge Ramírez',  motivo: 'Seguimiento EKG',   estado: 'Esperando',   badge: 'badge--warning' },
+      { hora: '12:00', nombre: 'Patricia Ossa',  motivo: 'Primera vez',        estado: 'Esperando',   badge: 'badge--warning' },
+      { hora: '14:00', nombre: 'Ana Torres',     motivo: 'Control mensual',   estado: 'Programada',  badge: 'badge--gray'    },
+      { hora: '15:00', nombre: 'Luis Herrera',   motivo: 'Post cirugía',       estado: 'Programada',  badge: 'badge--gray'    },
+      { hora: '15:30', nombre: 'Camila Duque',   motivo: 'Holter resultados',  estado: 'Programada',  badge: 'badge--gray'    },
+      { hora: '16:30', nombre: 'Roberto Suárez', motivo: 'Urgencia derivada',  estado: 'Programada',  badge: 'badge--gray'    },
+    ];
+
+    const lista = document.querySelector('.agenda-lista');
+    lista.innerHTML = pacientes.map(p => `
+      <li>
+        <a href="detalle-paciente.html" class="agenda-item">
+          <span class="agenda-item__hora">${p.hora}</span>
+          <div class="agenda-item__info">
+            <p class="agenda-item__nombre">${p.nombre}</p>
+            <p class="agenda-item__motivo">${p.motivo}</p>
+          </div>
+          <span class="badge ${p.badge}">${p.estado}</span>
+        </a>
+      </li>
+    `).join('');
+  </script>
+
+</body>
+</html>

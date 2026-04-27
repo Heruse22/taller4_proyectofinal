@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaludDigital — Panel Administrativo</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <main class="screen" role="main">
+
+    <header class="topbar topbar--admin">
+      <a href="index.html" class="topbar__back" aria-label="Cerrar sesión">←</a>
+      <span class="topbar__title">Panel administrativo</span>
+      <span class="topbar__role">⚙️ Admin</span>
+    </header>
+
+    <div class="screen__body">
+
+      <p class="admin-sub">Clínica Las Américas · Abril 2026</p>
+
+      <!-- KPIs -->
+      <div class="grid-2">
+        <div class="card stat">
+          <p class="stat__number" style="color: var(--color-teal)">1.240</p>
+          <p class="stat__label">Citas este mes</p>
+          <p class="stat__delta stat__delta--up">+12% vs anterior</p>
+        </div>
+        <div class="card stat">
+          <p class="stat__number" style="color: var(--color-success)">87%</p>
+          <p class="stat__label">Tasa asistencia</p>
+          <p class="stat__delta stat__delta--up">+5% vs anterior</p>
+        </div>
+        <div class="card stat">
+          <p class="stat__number" style="color: var(--color-danger)">342</p>
+          <p class="stat__label">Inasistencias</p>
+          <p class="stat__delta stat__delta--down">-8% vs anterior</p>
+        </div>
+        <div class="card stat">
+          <p class="stat__number" style="color: var(--color-warning)">4,2d</p>
+          <p class="stat__label">Espera promedio</p>
+          <p class="stat__delta stat__delta--up">-1d vs anterior</p>
+        </div>
+      </div>
+
+      <!-- Alerta PQRD -->
+      <div class="card card--info alerta">
+        <p class="alerta__title">⚠️ Alertas del sistema</p>
+        <p class="alerta__item">• 18 PQR sin respuesta (&gt;5 días)</p>
+        <p class="alerta__item">• Demanda insatisfecha: Neurología (+34%)</p>
+      </div>
+
+      <!-- Analítica por especialidad -->
+      <h3 class="section-title">Asistencia por especialidad</h3>
+      <div id="grafica" class="card" aria-label="Barras de asistencia por especialidad">
+        <!-- Se genera con JS -->
+      </div>
+
+      <!-- PQRD -->
+      <h3 class="section-title">Top quejas PQRD — Abril</h3>
+      <div id="pqrd" class="card">
+        <!-- Se genera con JS -->
+      </div>
+
+    </div>
+  </main>
+
+  <style>
+    .screen__body { padding: 0 var(--space-2) var(--space-3); }
+    .admin-sub    { font-size: var(--font-size-sm); color: var(--color-gray-3); margin: var(--space-2) 0 var(--space-2); }
+
+    /* Alerta */
+    .alerta       { margin-bottom: var(--space-2); }
+    .alerta__title{ font-weight: 700; color: var(--color-info); margin-bottom: 6px; }
+    .alerta__item { font-size: var(--font-size-sm); color: var(--color-gray-4); margin-top: 4px; }
+
+    /* Barras de asistencia */
+    .barra-item   { margin-bottom: 14px; }
+    .barra-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .barra-esp    { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-navy); }
+    .barra-pct    { font-size: var(--font-size-sm); font-weight: 700; }
+    .barra-track  { height: 8px; background: var(--color-gray-2); border-radius: 8px; overflow: hidden; }
+    .barra-fill   { height: 100%; border-radius: 8px; transition: width 0.6s ease; }
+
+    /* PQRD */
+    .pqrd-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .pqrd-label { font-size: var(--font-size-sm); color: var(--color-gray-4); }
+  </style>
+
+  <script>
+    // ── Barras analítica ──
+    const especialidades = [
+      { esp: 'Med. General',  pct: 92, n: 380 },
+      { esp: 'Cardiología',   pct: 78, n: 210 },
+      { esp: 'Dermatología',  pct: 85, n: 195 },
+      { esp: 'Neurología',    pct: 61, n: 140 },
+      { esp: 'Ginecología',   pct: 88, n: 315 },
+    ];
+
+    const grafica = document.getElementById('grafica');
+    grafica.innerHTML = especialidades.map(e => {
+      const colorBarra = e.pct < 70 ? 'var(--color-danger)' : 'var(--color-teal)';
+      const colorPct   = e.pct < 70 ? 'var(--color-danger)' : 'var(--color-teal)';
+      return `
+        <div class="barra-item">
+          <div class="barra-header">
+            <span class="barra-esp">${e.esp}</span>
+            <span class="barra-pct" style="color:${colorPct}">${e.n} citas · ${e.pct}%</span>
+          </div>
+          <div class="barra-track" role="progressbar" aria-valuenow="${e.pct}" aria-valuemin="0" aria-valuemax="100">
+            <div class="barra-fill" style="width:0%; background:${colorBarra}" data-width="${e.pct}%"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Anima las barras al cargar
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.barra-fill').forEach(el => {
+        el.style.width = el.dataset.width;
+      });
+    });
+
+    // ── PQRD ──
+    const pqrd = [
+      { label: 'Demora asignación cita',      casos: 42, badge: 'badge--danger'  },
+      { label: 'Dificultad comunicación',      casos: 28, badge: 'badge--warning' },
+      { label: 'Trámites postconsulta',        casos: 19, badge: 'badge--info'    },
+    ];
+
+    document.getElementById('pqrd').innerHTML = pqrd.map(p => `
+      <div class="pqrd-row">
+        <span class="pqrd-label">${p.label}</span>
+        <span class="badge ${p.badge}">${p.casos} casos</span>
+      </div>
+    `).join('');
+  </script>
+
+</body>
+</html>

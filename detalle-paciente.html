@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaludDigital — Detalle Paciente</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <main class="screen" role="main">
+
+    <header class="topbar topbar--doctor">
+      <a href="agenda-dia.html" class="topbar__back" aria-label="Volver">←</a>
+      <span class="topbar__title">Detalle paciente</span>
+      <span class="topbar__role">🩺 Médico</span>
+    </header>
+
+    <div class="screen__body">
+
+      <!-- Perfil paciente -->
+      <div class="card paciente-perfil">
+        <div class="flex-center">
+          <div class="paciente-perfil__avatar" aria-label="Avatar">👤</div>
+          <div>
+            <h2 class="paciente-perfil__nombre">María García</h2>
+            <p class="paciente-perfil__info">F · 34 años · CC 1234567890</p>
+            <p class="paciente-perfil__info">EPS Sura</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antecedentes -->
+      <h3 class="section-title">Antecedentes</h3>
+      <div class="card">
+        <ul class="antecedentes">
+          <li>HTA controlada</li>
+          <li>Asma leve intermitente</li>
+          <li>Alérgica a Penicilina</li>
+        </ul>
+      </div>
+
+      <!-- Últimas citas -->
+      <h3 class="section-title">Últimas consultas</h3>
+      <div class="card flex-between hist-item">
+        <span class="hist-item__motivo">Control rutinario</span>
+        <span class="hist-item__fecha">12 Mar 2026</span>
+      </div>
+      <div class="card flex-between hist-item">
+        <span class="hist-item__motivo">Dolor torácico</span>
+        <span class="hist-item__fecha">10 Ene 2026</span>
+      </div>
+      <div class="card flex-between hist-item">
+        <span class="hist-item__motivo">EKG de control</span>
+        <span class="hist-item__fecha">05 Nov 2025</span>
+      </div>
+
+      <!-- Acciones -->
+      <button class="btn btn--navy" style="margin-top: 8px" onclick="alert('Remisión generada correctamente.')">
+        📄 Generar remisión
+      </button>
+
+    </div>
+  </main>
+
+  <style>
+    .screen__body { padding: 0 var(--space-2) var(--space-3); }
+
+    .paciente-perfil { margin: var(--space-2) 0; background: #EEF2FF; }
+    .paciente-perfil__avatar { font-size: 44px; margin-right: 4px; }
+    .paciente-perfil__nombre { font-weight: 800; color: var(--color-navy); font-size: var(--font-size-md); }
+    .paciente-perfil__info   { font-size: var(--font-size-sm); color: var(--color-gray-3); margin-top: 2px; }
+
+    .antecedentes { list-style: none; }
+    .antecedentes li { font-size: var(--font-size-base); color: var(--color-gray-4); padding: 4px 0; }
+    .antecedentes li::before { content: "• "; color: var(--color-teal); font-weight: 700; }
+
+    .hist-item { margin-bottom: 10px; }
+    .hist-item__motivo { font-size: var(--font-size-sm); color: var(--color-gray-4); }
+    .hist-item__fecha  { font-size: var(--font-size-xs); color: var(--color-gray-3); }
+  </style>
+
+</body>
+</html>

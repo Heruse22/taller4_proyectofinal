@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaludDigital — Cita Confirmada</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <main class="screen" role="main">
+
+    <header class="topbar topbar--patient">
+      <span class="topbar__title">Cita confirmada</span>
+      <span class="topbar__role">👤 Paciente</span>
+    </header>
+
+    <div class="screen__body confirm-body">
+
+      <div class="confirm-hero" aria-live="polite">
+        <span class="confirm-hero__icon" aria-hidden="true">🎉</span>
+        <h1 class="confirm-hero__title">¡Cita confirmada!</h1>
+        <p class="confirm-hero__sub">Se enviaron recordatorios por WhatsApp, SMS y correo.</p>
+      </div>
+
+      <div class="card card--teal resumen">
+        <p class="resumen__heading">📋 Resumen</p>
+        <div class="resumen__row"><span class="resumen__key">Especialidad</span><span class="resumen__val" id="res-esp">—</span></div>
+        <div class="resumen__row"><span class="resumen__key">Médico</span>      <span class="resumen__val" id="res-med">—</span></div>
+        <div class="resumen__row"><span class="resumen__key">Sede</span>        <span class="resumen__val" id="res-sede">—</span></div>
+        <div class="resumen__row"><span class="resumen__key">Fecha y hora</span><span class="resumen__val" id="res-fecha">—</span></div>
+      </div>
+
+      <div class="confirm-actions">
+        <a href="mis-citas.html"            class="btn btn--primary">Ver mis citas</a>
+        <a href="dashboard-paciente.html"   class="btn btn--outline" style="margin-top: 8px">Volver al inicio</a>
+      </div>
+
+    </div>
+  </main>
+
+  <style>
+    .screen__body.confirm-body { padding: var(--space-3) var(--space-2); text-align: center; }
+
+    .confirm-hero__icon  { display: block; font-size: 64px; margin-bottom: 12px; }
+    .confirm-hero__title { font-size: var(--font-size-lg); font-weight: 800; color: var(--color-navy); }
+    .confirm-hero__sub   { font-size: var(--font-size-sm); color: var(--color-gray-3); margin-top: 6px; margin-bottom: var(--space-3); }
+
+    .resumen { text-align: left; }
+    .resumen__heading { font-weight: 700; color: var(--color-teal); margin-bottom: 10px; }
+    .resumen__row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .resumen__key { font-size: var(--font-size-sm); color: var(--color-gray-3); }
+    .resumen__val { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-navy); }
+
+    .confirm-actions { display: flex; flex-direction: column; margin-top: var(--space-2); }
+  </style>
+
+  <script>
+    // Lee la última cita guardada por agendar-cita.html
+    const cita = JSON.parse(localStorage.getItem('ultimaCita') || '{}');
+
+    document.getElementById('res-esp').textContent   = cita.especialidad || 'Cardiología';
+    document.getElementById('res-med').textContent   = cita.medico       || 'Dr. Andrés Molina';
+    document.getElementById('res-sede').textContent  = cita.sede         || 'Clínica Las Américas';
+    document.getElementById('res-fecha').textContent = cita.fecha && cita.hora
+      ? `${cita.fecha} · ${cita.hora}`
+      : '28 Abr · 11:00 AM';
+  </script>
+
+</body>
+</html>

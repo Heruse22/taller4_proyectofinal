@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaludDigital — Mi Panel</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <main class="screen" role="main">
+
+    <!-- Top Bar -->
+    <header class="topbar topbar--patient">
+      <span class="topbar__title">Inicio</span>
+      <span class="topbar__role">👤 Paciente</span>
+    </header>
+
+    <div class="screen__body">
+
+      <!-- Bienvenida -->
+      <div class="card card--teal welcome-card">
+        <div class="flex-center">
+          <span class="welcome-card__avatar" aria-hidden="true">👋</span>
+          <div>
+            <h2 class="welcome-card__name">Hola, María García</h2>
+            <p class="welcome-card__info">CC 1234567890 · EPS Sura</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú de acceso rápido -->
+      <nav class="grid-2" aria-label="Acciones principales">
+        <a href="agendar-cita.html" class="quick-action quick-action--teal">
+          <span class="quick-action__icon" aria-hidden="true">📅</span>
+          <span class="quick-action__label">Agendar cita</span>
+        </a>
+        <a href="mis-citas.html" class="quick-action quick-action--navy">
+          <span class="quick-action__icon" aria-hidden="true">📋</span>
+          <span class="quick-action__label">Mis citas</span>
+        </a>
+        <a href="#" class="quick-action quick-action--orange quick-action--disabled" aria-disabled="true">
+          <span class="quick-action__icon" aria-hidden="true">🔁</span>
+          <span class="quick-action__label">Remisiones</span>
+        </a>
+        <a href="#" class="quick-action quick-action--gray quick-action--disabled" aria-disabled="true">
+          <span class="quick-action__icon" aria-hidden="true">📁</span>
+          <span class="quick-action__label">Historial</span>
+        </a>
+      </nav>
+
+      <!-- Próximas citas -->
+      <h3 class="section-title">Próximas citas</h3>
+
+      <article class="card cita-card">
+        <div class="flex-between">
+          <div>
+            <h4 class="cita-card__especialidad">Cardiología</h4>
+            <p class="cita-card__info">📅 28 Abr &nbsp;·&nbsp; 🕐 10:00 AM</p>
+          </div>
+          <span class="badge badge--success">Confirmada</span>
+        </div>
+      </article>
+
+      <article class="card cita-card">
+        <div class="flex-between">
+          <div>
+            <h4 class="cita-card__especialidad">Medicina General</h4>
+            <p class="cita-card__info">📅 05 May &nbsp;·&nbsp; 🕐 08:30 AM</p>
+          </div>
+          <span class="badge badge--warning">Pendiente</span>
+        </div>
+      </article>
+
+      <!-- Recordatorio automático -->
+      <div class="card card--teal reminder">
+        <p class="reminder__title">💬 Recordatorio automático</p>
+        <p class="reminder__text">
+          Recibirás un SMS y WhatsApp 24h antes de tu cita de Cardiología.
+        </p>
+      </div>
+
+    </div><!-- /.screen__body -->
+
+  </main>
+
+  <style>
+    .screen__body { padding: 0 var(--space-2) var(--space-2); }
+
+    /* Bienvenida */
+    .welcome-card { margin: var(--space-2) 0 var(--space-2); }
+    .welcome-card__avatar { font-size: 40px; }
+    .welcome-card__name   { font-size: var(--font-size-md); font-weight: 800; color: var(--color-navy); }
+    .welcome-card__info   { font-size: var(--font-size-sm); color: var(--color-gray-3); margin-top: 2px; }
+
+    /* Quick actions */
+    .quick-action {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: var(--radius-lg); padding: 20px 14px; text-decoration: none;
+      transition: opacity 0.15s; text-align: center;
+    }
+    .quick-action:hover { opacity: 0.85; }
+    .quick-action--teal   { background: var(--color-teal);   color: #fff; }
+    .quick-action--navy   { background: var(--color-navy);   color: #fff; }
+    .quick-action--orange { background: var(--color-orange); color: #fff; }
+    .quick-action--gray   { background: var(--color-gray-4); color: #fff; }
+    .quick-action--disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+    .quick-action__icon  { font-size: 26px; margin-bottom: 6px; }
+    .quick-action__label { font-weight: 700; font-size: var(--font-size-sm); }
+
+    /* Citas */
+    .cita-card__especialidad { font-weight: 700; font-size: var(--font-size-base); color: var(--color-navy); }
+    .cita-card__info         { font-size: var(--font-size-sm); color: var(--color-gray-3); margin-top: 4px; }
+
+    /* Recordatorio */
+    .reminder__title { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-teal); }
+    .reminder__text  { font-size: var(--font-size-sm); color: var(--color-gray-4); margin-top: 4px; }
+  </style>
+
+</body>
+</html>

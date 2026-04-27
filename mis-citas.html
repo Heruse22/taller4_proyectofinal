@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaludDigital — Mis Citas</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <main class="screen" role="main">
+
+    <header class="topbar topbar--patient">
+      <a href="dashboard-paciente.html" class="topbar__back" aria-label="Volver">←</a>
+      <span class="topbar__title">Mis citas</span>
+      <span class="topbar__role">👤 Paciente</span>
+    </header>
+
+    <div class="screen__body">
+
+      <!-- Filtros -->
+      <nav class="filtros" aria-label="Filtrar citas">
+        <button class="filtro filtro--active" data-filter="todas">Todas</button>
+        <button class="filtro" data-filter="Confirmada">Próximas</button>
+        <button class="filtro" data-filter="Completada">Historial</button>
+      </nav>
+
+      <!-- Lista de citas -->
+      <section id="lista-citas" aria-label="Lista de citas" aria-live="polite">
+        <!-- Se genera con JS -->
+      </section>
+
+      <!-- Estado vacío -->
+      <div id="empty-state" class="empty-state" style="display:none">
+        <span aria-hidden="true">📭</span>
+        <p>No tienes citas en esta categoría.</p>
+      </div>
+
+      <a href="agendar-cita.html" class="btn btn--primary" style="margin-top: 8px">
+        + Agendar nueva cita
+      </a>
+
+    </div>
+  </main>
+
+  <style>
+    .screen__body { padding: 0 var(--space-2) var(--space-3); }
+
+    /* Filtros */
+    .filtros { display: flex; gap: 8px; margin: var(--space-2) 0; }
+    .filtro {
+      background: var(--color-gray-1); color: var(--color-gray-4);
+      border: none; border-radius: var(--radius-full); padding: 6px 14px;
+      font-size: var(--font-size-sm); font-weight: 700; cursor: pointer;
+      font-family: var(--font-family); transition: all 0.15s;
+    }
+    .filtro--active { background: var(--color-teal); color: #fff; }
+
+    /* Cita card */
+    .cita {
+      background: var(--color-white); border-radius: var(--radius-lg);
+      padding: var(--space-2); box-shadow: var(--shadow-card); margin-bottom: 12px;
+    }
+    .cita__header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .cita__esp    { font-weight: 700; color: var(--color-navy); font-size: var(--font-size-base); }
+    .cita__doc    { font-size: var(--font-size-sm); color: var(--color-gray-3); margin-top: 2px; }
+    .cita__fecha  { font-size: var(--font-size-sm); color: var(--color-gray-3); margin-top: 2px; }
+    .cita__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+    /* Empty state */
+    .empty-state { text-align: center; padding: var(--space-4) 0; color: var(--color-gray-3); }
+    .empty-state span { font-size: 40px; display: block; margin-bottom: 8px; }
+  </style>
+
+  <script>
+    // ── Citas de demostración (se mezclan con las de localStorage) ──
+    const DEMO_CITAS = [
+      { id: 1, especialidad: 'Cardiología',      medico: 'Dr. Andrés Molina',  fecha: '28 Abr', hora: '10:00 AM', estado: 'Confirmada'  },
+      { id: 2, especialidad: 'Medicina General', medico: 'Dra. Laura Ríos',    fecha: '05 May', hora: '08:30 AM', estado: 'Confirmada'  },
+      { id: 3, especialidad: 'Dermatología',     medico: 'Dr. Carlos Vélez',   fecha: '12 Mar', hora: '09:00 AM', estado: 'Completada'  },
+    ];
+
+    // ── Combina demo + las agendadas por el usuario ──
+    function getCitas() {
+      const guardadas = JSON.parse(localStorage.getItem('citas') || '[]');
+      return [...guardadas, ...DEMO_CITAS];
+    }
+
+    // ── Estado del badge según estado de cita ──
+    function badgeClass(estado) {
+      return {
+        'Confirmada': 'badge--success',
+        'Pendiente':  'badge--warning',
+        'Completada': 'badge--gray',
+        'Cancelada':  'badge--danger',
+      }[estado] || 'badge--gray';
+    }
+
+    // ── Renderiza las citas ──
+    function renderCitas(filter = 'todas') {
+      const contenedor = document.getElementById('lista-citas');
+      const emptyState = document.getElementById('empty-state');
+      const todasCitas = getCitas();
+
+      const filtradas = filter === 'todas'
+        ? todasCitas
+        : todasCitas.filter(c => c.estado === filter);
+
+      if (filtradas.length === 0) {
+        contenedor.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      contenedor.innerHTML = filtradas.map(cita => `
+        <article class="cita" data-id="${cita.id}">
+          <div class="cita__header">
+            <div>
+              <p class="cita__esp">${cita.especialidad}</p>
+              <p class="cita__doc">${cita.medico}</p>
+              <p class="cita__fecha">📅 ${cita.fecha} &nbsp;·&nbsp; 🕐 ${cita.hora}</p>
+            </div>
+            <span class="badge ${badgeClass(cita.estado)}">${cita.estado}</span>
+          </div>
+          ${cita.estado !== 'Completada' ? `
+          <div class="cita__actions">
+            <button class="btn btn--outline btn--small" onclick="reprogramar(${cita.id})">Reprogramar</button>
+            <button class="btn btn--danger  btn--small" onclick="cancelar(${cita.id})">Cancelar</button>
+          </div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    // ── Cancelar cita ──
+    function cancelar(id) {
+      if (!confirm('¿Seguro que deseas cancelar esta cita?')) return;
+
+      // Actualiza en localStorage si existe
+      let citas = JSON.parse(localStorage.getItem('citas') || '[]');
+      citas = citas.map(c => c.id === id ? { ...c, estado: 'Cancelada' } : c);
+      localStorage.setItem('citas', JSON.stringify(citas));
+
+      renderCitas(filtroActivo);
+    }
+
+    // ── Reprogramar (redirige a agendar) ──
+    function reprogramar(id) {
+      alert('Para reprogramar, selecciona una nueva fecha y hora.');
+      window.location.href = 'agendar-cita.html';
+    }
+
+    // ── Filtros ──
+    let filtroActivo = 'todas';
+
+    document.querySelectorAll('.filtro').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filtro').forEach(b => b.classList.remove('filtro--active'));
+        btn.classList.add('filtro--active');
+        filtroActivo = btn.dataset.filter;
+        renderCitas(filtroActivo);
+      });
+    });
+
+    // ── Carga inicial ──
+    renderCitas();
+  </script>
+
+</body>
+</html>

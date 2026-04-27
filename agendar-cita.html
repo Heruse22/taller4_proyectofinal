@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaludDigital — Agendar Cita</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <main class="screen" role="main">
+
+    <!-- Top Bar -->
+    <header class="topbar topbar--patient">
+      <a href="dashboard-paciente.html" class="topbar__back" aria-label="Volver">←</a>
+      <span class="topbar__title">Agendar cita</span>
+      <span class="topbar__role">👤 Paciente</span>
+    </header>
+
+    <div class="screen__body">
+
+      <!-- Barra de progreso -->
+      <div class="stepper" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+        <div class="stepper__item stepper__item--active" id="step-ind-1">
+          <div class="stepper__bar"></div>
+          <span class="stepper__label">Especialidad</span>
+        </div>
+        <div class="stepper__item" id="step-ind-2">
+          <div class="stepper__bar"></div>
+          <span class="stepper__label">Fecha</span>
+        </div>
+        <div class="stepper__item" id="step-ind-3">
+          <div class="stepper__bar"></div>
+          <span class="stepper__label">Confirmar</span>
+        </div>
+      </div>
+
+      <!-- ══ PASO 1: Especialidad ══ -->
+      <section id="step-1" class="step" aria-label="Paso 1: Seleccionar especialidad">
+
+        <h2 class="section-title">Selecciona especialidad</h2>
+
+        <label class="label" for="sede">IPS / Sede</label>
+        <select class="input" id="sede">
+          <option>Clínica Las Américas – Medellín</option>
+          <option>Hospital Pablo Tobón Uribe – Medellín</option>
+          <option>Clínica CES – Medellín</option>
+        </select>
+
+        <p class="label" id="esp-label">Especialidad médica</p>
+        <div class="esp-grid" role="listbox" aria-labelledby="esp-label">
+          <button class="esp-btn esp-btn--selected" role="option" aria-selected="true"  data-esp="Cardiología">Cardiología</button>
+          <button class="esp-btn" role="option" aria-selected="false" data-esp="Medicina General">Medicina General</button>
+          <button class="esp-btn" role="option" aria-selected="false" data-esp="Dermatología">Dermatología</button>
+          <button class="esp-btn" role="option" aria-selected="false" data-esp="Neurología">Neurología</button>
+          <button class="esp-btn" role="option" aria-selected="false" data-esp="Ginecología">Ginecología</button>
+          <button class="esp-btn" role="option" aria-selected="false" data-esp="Ortopedia">Ortopedia</button>
+        </div>
+
+        <button class="btn btn--primary" id="btn-step1" style="margin-top: 16px">
+          Siguiente →
+        </button>
+
+      </section>
+
+      <!-- ══ PASO 2: Fecha y hora ══ -->
+      <section id="step-2" class="step step--hidden" aria-label="Paso 2: Seleccionar fecha y hora">
+
+        <h2 class="section-title">Elige fecha y hora</h2>
+
+        <div class="card card--gray">
+
+          <!-- Fechas disponibles -->
+          <p class="label">Fechas disponibles</p>
+          <div class="date-grid" role="listbox" aria-label="Fechas">
+            <button class="date-btn date-btn--selected" role="option" aria-selected="true"  data-date="28 Abr">28<br/><span>Abr</span></button>
+            <button class="date-btn" role="option" aria-selected="false" data-date="29 Abr">29<br/><span>Abr</span></button>
+            <button class="date-btn" role="option" aria-selected="false" data-date="30 Abr">30<br/><span>Abr</span></button>
+            <button class="date-btn" role="option" aria-selected="false" data-date="02 May">02<br/><span>May</span></button>
+            <button class="date-btn" role="option" aria-selected="false" data-date="05 May">05<br/><span>May</span></button>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- Horarios -->
+          <p class="label">Horarios disponibles</p>
+          <div class="time-grid" role="listbox" aria-label="Horarios">
+            <button class="time-btn" role="option" aria-selected="false" data-time="08:00 AM">08:00 AM</button>
+            <button class="time-btn" role="option" aria-selected="false" data-time="09:30 AM">09:30 AM</button>
+            <button class="time-btn time-btn--selected" role="option" aria-selected="true"  data-time="11:00 AM">11:00 AM</button>
+            <button class="time-btn" role="option" aria-selected="false" data-time="02:00 PM">02:00 PM</button>
+            <button class="time-btn" role="option" aria-selected="false" data-time="03:30 PM">03:30 PM</button>
+          </div>
+
+        </div>
+
+        <label class="label" for="medico">Médico asignado</label>
+        <input class="input" id="medico" type="text" value="Dr. Andrés Molina – Cardiólogo" readonly />
+
+        <div class="btn-row">
+          <button class="btn btn--outline" id="btn-back2">← Atrás</button>
+          <button class="btn btn--primary" id="btn-step2">Siguiente →</button>
+        </div>
+
+      </section>
+
+      <!-- ══ PASO 3: Confirmación ══ -->
+      <section id="step-3" class="step step--hidden" aria-label="Paso 3: Confirmar cita">
+
+        <h2 class="section-title">Confirmar cita</h2>
+
+        <div class="card card--teal resumen">
+          <div class="resumen__row"><span class="resumen__key">Especialidad</span><span class="resumen__val" id="res-esp">—</span></div>
+          <div class="resumen__row"><span class="resumen__key">Médico</span>      <span class="resumen__val">Dr. Andrés Molina</span></div>
+          <div class="resumen__row"><span class="resumen__key">IPS</span>         <span class="resumen__val" id="res-sede">—</span></div>
+          <div class="resumen__row"><span class="resumen__key">Fecha</span>       <span class="resumen__val" id="res-fecha">—</span></div>
+          <div class="resumen__row"><span class="resumen__key">Hora</span>        <span class="resumen__val" id="res-hora">—</span></div>
+          <div class="resumen__row"><span class="resumen__key">Modalidad</span>   <span class="resumen__val">Presencial</span></div>
+        </div>
+
+        <p class="label">Recordatorios automáticos</p>
+        <div class="card reminder-chips">
+          <span class="chip">💬 WhatsApp</span>
+          <span class="chip">📱 SMS</span>
+          <span class="chip">📧 Correo</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn--outline" id="btn-back3">← Atrás</button>
+          <button class="btn btn--primary" id="btn-confirm">✅ Confirmar cita</button>
+        </div>
+
+      </section>
+
+    </div><!-- /.screen__body -->
+  </main>
+
+  <!-- ══ ESTILOS LOCALES ══ -->
+  <style>
+    .screen__body { padding: 0 var(--space-2) var(--space-3); }
+
+    /* Stepper */
+    .stepper { display: flex; gap: 6px; margin: var(--space-2) 0; }
+    .stepper__item { flex: 1; text-align: center; }
+    .stepper__bar  { height: 4px; border-radius: 4px; background: var(--color-gray-2); margin-bottom: 4px; transition: background 0.3s; }
+    .stepper__label{ font-size: 10px; color: var(--color-gray-3); font-weight: 400; }
+    .stepper__item--active .stepper__bar  { background: var(--color-teal); }
+    .stepper__item--active .stepper__label{ color: var(--color-teal); font-weight: 700; }
+
+    /* Steps */
+    .step { }
+    .step--hidden { display: none; }
+
+    /* Especialidades */
+    .esp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px; }
+    .esp-btn  {
+      background: var(--color-gray-1); border: 1.5px solid var(--color-gray-2);
+      border-radius: var(--radius-md); padding: 10px 12px; font-size: var(--font-size-sm);
+      font-weight: 600; color: var(--color-navy); cursor: pointer; text-align: center;
+      transition: all 0.15s; font-family: var(--font-family);
+    }
+    .esp-btn:hover        { border-color: var(--color-teal); }
+    .esp-btn--selected    { background: var(--color-teal); border-color: var(--color-teal); color: #fff; }
+
+    /* Fechas */
+    .date-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: var(--space-2); }
+    .date-btn  {
+      background: var(--color-white); border: 1px solid var(--color-gray-2);
+      border-radius: var(--radius-md); padding: 8px 4px; text-align: center;
+      font-size: 11px; font-weight: 700; cursor: pointer; color: var(--color-navy);
+      font-family: var(--font-family); line-height: 1.4; transition: all 0.15s;
+    }
+    .date-btn span  { font-weight: 400; }
+    .date-btn:hover { border-color: var(--color-teal); }
+    .date-btn--selected { background: var(--color-teal); border-color: var(--color-teal); color: #fff; }
+    .date-btn--selected span { color: #fff; }
+
+    /* Horarios */
+    .time-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .time-btn  {
+      background: var(--color-white); border: 1px solid var(--color-gray-2);
+      border-radius: var(--radius-sm); padding: 6px 12px; font-size: var(--font-size-sm);
+      font-weight: 600; cursor: pointer; color: var(--color-navy);
+      font-family: var(--font-family); transition: all 0.15s;
+    }
+    .time-btn:hover     { border-color: var(--color-teal); }
+    .time-btn--selected { background: var(--color-teal); border-color: var(--color-teal); color: #fff; }
+
+    /* Resumen */
+    .resumen__row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .resumen__key { font-size: var(--font-size-sm); color: var(--color-gray-3); }
+    .resumen__val { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-navy); }
+
+    /* Chips recordatorio */
+    .reminder-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { background: var(--color-teal-light); color: var(--color-teal); font-size: var(--font-size-sm); font-weight: 700; padding: 6px 12px; border-radius: var(--radius-full); }
+
+    /* Botones en fila */
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  </style>
+
+  <!-- ══ LÓGICA JS ══ -->
+  <script>
+    // ── Estado de la selección ──
+    const state = {
+      especialidad: 'Cardiología',
+      sede: '',
+      fecha: '28 Abr',
+      hora: '11:00 AM',
+    };
+
+    // ── Selección de especialidad ──
+    document.querySelectorAll('.esp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.esp-btn').forEach(b => {
+          b.classList.remove('esp-btn--selected');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('esp-btn--selected');
+        btn.setAttribute('aria-selected', 'true');
+        state.especialidad = btn.dataset.esp;
+      });
+    });
+
+    // ── Selección de fecha ──
+    document.querySelectorAll('.date-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.date-btn').forEach(b => {
+          b.classList.remove('date-btn--selected');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('date-btn--selected');
+        btn.setAttribute('aria-selected', 'true');
+        state.fecha = btn.dataset.date;
+      });
+    });
+
+    // ── Selección de hora ──
+    document.querySelectorAll('.time-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.time-btn').forEach(b => {
+          b.classList.remove('time-btn--selected');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('time-btn--selected');
+        btn.setAttribute('aria-selected', 'true');
+        state.hora = btn.dataset.time;
+      });
+    });
+
+    // ── Navegación entre pasos ──
+    function goToStep(n) {
+      document.querySelectorAll('.step').forEach((s, i) => {
+        s.classList.toggle('step--hidden', i + 1 !== n);
+      });
+      document.querySelectorAll('.stepper__item').forEach((item, i) => {
+        item.classList.toggle('stepper__item--active', i < n);
+      });
+      // Rellena resumen en paso 3
+      if (n === 3) {
+        state.sede = document.getElementById('sede').value.split('–')[0].trim();
+        document.getElementById('res-esp').textContent   = state.especialidad;
+        document.getElementById('res-sede').textContent  = state.sede;
+        document.getElementById('res-fecha').textContent = state.fecha + ' · 2026';
+        document.getElementById('res-hora').textContent  = state.hora;
+      }
+    }
+
+    document.getElementById('btn-step1').addEventListener('click', () => goToStep(2));
+    document.getElementById('btn-step2').addEventListener('click', () => goToStep(3));
+    document.getElementById('btn-back2').addEventListener('click', () => goToStep(1));
+    document.getElementById('btn-back3').addEventListener('click', () => goToStep(2));
+
+    // ── Confirmación final: guarda en localStorage y redirige ──
+    document.getElementById('btn-confirm').addEventListener('click', () => {
+      const cita = {
+        id: Date.now(),
+        especialidad: state.especialidad,
+        medico: 'Dr. Andrés Molina',
+        sede: state.sede || 'Clínica Las Américas',
+        fecha: state.fecha,
+        hora: state.hora,
+        estado: 'Confirmada',
+      };
+
+      // Guarda en localStorage
+      const citas = JSON.parse(localStorage.getItem('citas') || '[]');
+      citas.unshift(cita);
+      localStorage.setItem('citas', JSON.stringify(citas));
+      localStorage.setItem('ultimaCita', JSON.stringify(cita));
+
+      window.location.href = 'confirmacion-cita.html';
+    });
+  </script>
+
+</body>
+</html>
