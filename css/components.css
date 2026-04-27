@@ -1,0 +1,157 @@
+/* ════════════════════════════════════════
+   SALUDDIGITAL — Componentes reutilizables
+   Botones, Cards, Badges, Inputs, Dividers
+   ════════════════════════════════════════ */
+
+/* ── Botones ─────────────────────────── */
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 11px 22px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn:hover  { opacity: 0.88; }
+.btn:active { opacity: 0.75; }
+
+.btn--primary {
+  background-color: var(--color-teal);
+  color: var(--color-white);
+}
+
+.btn--navy {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-teal);
+  border: 1.5px solid var(--color-teal);
+}
+
+.btn--danger {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
+
+.btn--small {
+  padding: 7px 14px;
+  font-size: var(--font-size-xs);
+  width: auto;
+  display: inline-block;
+}
+
+/* ── Cards ───────────────────────────── */
+
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 12px;
+}
+
+.card--teal {
+  background: var(--color-teal-light);
+  border: 1.5px solid var(--color-teal-mid);
+}
+
+.card--info {
+  background: #FFF8E1;
+  border: 1.5px solid #F6D860;
+}
+
+.card--gray {
+  background: var(--color-gray-1);
+}
+
+/* ── Badges ──────────────────────────── */
+
+.badge {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.3px;
+}
+
+.badge--success { background: #38A16922; color: var(--color-success); }
+.badge--warning { background: #DD6B2022; color: var(--color-warning); }
+.badge--danger  { background: #E53E3E22; color: var(--color-danger);  }
+.badge--gray    { background: #8A97B022; color: var(--color-gray-3);  }
+.badge--teal    { background: #0F9B8E22; color: var(--color-teal);    }
+
+/* ── Inputs ──────────────────────────── */
+
+.input {
+  display: block;
+  width: 100%;
+  background: var(--color-gray-1);
+  border: 1.5px solid var(--color-gray-2);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-4);
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.input:focus {
+  border-color: var(--color-teal);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--color-gray-3);
+}
+
+/* ── Labels ──────────────────────────── */
+
+.label {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-gray-3);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* ── Divider ─────────────────────────── */
+
+.divider {
+  height: 1px;
+  background: var(--color-gray-2);
+  border: none;
+  margin: 12px 0;
+}
+
+/* ── Links ───────────────────────────── */
+
+.link {
+  color: var(--color-teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link:hover { text-decoration: underline; }
+
+/* ── Form group ──────────────────────── */
+
+.form-group {
+  margin-bottom: var(--space-1);
+}

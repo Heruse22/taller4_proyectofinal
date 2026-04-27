@@ -1,0 +1,173 @@
+/* ════════════════════════════════════════
+   SALUDDIGITAL — Estilos globales y vistas
+   ════════════════════════════════════════ */
+
+/* ── Reset y base ────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background-color: var(--color-bg);
+  color: var(--color-gray-4);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-2);
+}
+
+/* ── Pantalla (contenedor mobile) ────── */
+
+.screen {
+  width: 100%;
+  max-width: var(--max-width);
+}
+
+/* ── Vista: Login ────────────────────── */
+
+.login__header {
+  text-align: center;
+  margin-bottom: var(--space-3);
+}
+
+.login__icon {
+  display: block;
+  font-size: 48px;
+  margin-bottom: var(--space-1);
+}
+
+.login__title {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--color-navy);
+}
+
+.login__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-3);
+  margin-top: 4px;
+}
+
+.login__form {
+  margin-bottom: var(--space-2);
+}
+
+.login__roles {
+  display: flex;
+  gap: var(--space-1);
+  justify-content: center;
+}
+
+.login__recovery {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-3);
+  margin-top: 12px;
+}
+
+/* ── Top bar (cabecera de cada vista) ── */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+
+.topbar--patient { background-color: var(--color-teal);   }
+.topbar--doctor  { background-color: var(--color-navy);   }
+.topbar--admin   { background-color: var(--color-orange); }
+
+.topbar__back {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.topbar__title {
+  font-weight: 700;
+  font-size: var(--font-size-md);
+  letter-spacing: 0.2px;
+}
+
+.topbar__role {
+  margin-left: auto;
+  font-size: var(--font-size-xs);
+  opacity: 0.85;
+  background: rgba(255,255,255,0.2);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* ── Tipografía de secciones ─────────── */
+
+.section-title {
+  font-weight: 700;
+  color: var(--color-navy);
+  font-size: var(--font-size-base);
+  margin-bottom: 10px;
+}
+
+/* ── Grilla 2 columnas ───────────────── */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: var(--space-2);
+}
+
+/* ── Utilidades flex ─────────────────── */
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── KPI stat card ───────────────────── */
+
+.stat {
+  text-align: center;
+  padding: 14px 8px;
+}
+
+.stat__number {
+  font-weight: 800;
+  font-size: var(--font-size-xl);
+}
+
+.stat__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-3);
+  margin-top: 2px;
+}
+
+.stat__delta {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.stat__delta--up   { color: var(--color-success); }
+.stat__delta--down { color: var(--color-danger);  }

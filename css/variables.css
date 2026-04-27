@@ -1,0 +1,57 @@
+/* ════════════════════════════════════════
+   SALUDDIGITAL — Variables CSS
+   Sistema de diseño: colores, tipografía y espaciado
+   ════════════════════════════════════════ */
+
+:root {
+
+  /* ── Colores principales por rol ── */
+  --color-teal:        #0F9B8E;   /* Módulo Paciente   */
+  --color-navy:        #1B2B5E;   /* Módulo Médico     */
+  --color-orange:      #DD6B20;   /* Módulo Admin      */
+
+  /* ── Colores de estado ── */
+  --color-success:     #38A169;
+  --color-warning:     #DD6B20;
+  --color-danger:      #E53E3E;
+  --color-info:        #D69E2E;
+
+  /* ── Colores de interfaz ── */
+  --color-bg:          #F4F7FB;
+  --color-white:       #FFFFFF;
+  --color-gray-1:      #F0F3F8;
+  --color-gray-2:      #D0D8E8;
+  --color-gray-3:      #8A97B0;
+  --color-gray-4:      #4A5568;
+  --color-teal-light:  #E6F7F5;
+  --color-teal-mid:    #B2E4DF;
+
+  /* ── Tipografía ── */
+  --font-family:       'Segoe UI', system-ui, sans-serif;
+  --font-size-xs:      11px;
+  --font-size-sm:      12px;
+  --font-size-base:    14px;
+  --font-size-md:      16px;
+  --font-size-lg:      20px;
+  --font-size-xl:      24px;
+
+  /* ── Espaciado (sistema de 8px) ── */
+  --space-1:  8px;
+  --space-2:  16px;
+  --space-3:  24px;
+  --space-4:  32px;
+
+  /* ── Radios ── */
+  --radius-sm:   8px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* ── Sombras ── */
+  --shadow-card: 0 2px 8px rgba(27, 43, 94, 0.07);
+  --shadow-top:  0 -2px 12px rgba(27, 43, 94, 0.08);
+
+  /* ── Ancho máximo (Mobile First) ── */
+  --max-width: 380px;
+}
